@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درگاه پرداخت الکترونیکی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="src/output.css">
+</head>
+
+<body
+    class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 flex items-center flex-col justify-center min-h-screen p-4 font-sans text-gray-800">
+    <!-- /////////////////////////////  باکس اصلی صفحه////////////////////// -->
+    <div
+        class="relative bg-white/90 backdrop-blur-xl border border-white rounded-3xl shadow-2xl shadow-blue-100 w-full max-w-md p-6">
+        <!-- //////////////////////////  بالای کارت ////////////////////// -->
+        <div
+            class="bg-gradient-to-tr from-blue-700 to-indigo-800 text-white rounded-xl p-5 mb-6 shadow-md flex flex-col justify-between h-48 relative overflow-hidden">
+
+            <div class="flex justify-between items-center">
+                <!-- ////////////////////////  اون تراشه کارته /////////////////// -->
+                <div
+                    class="w-11 h-8 bg-gradient-to-tr from-amber-200 to-yellow-400 rounded-md border border-yellow-500/50 flex items-center justify-center shadow-inner">
+                    <div
+                        class="w-7 h-5 border border-yellow-600/40 rounded-sm grid grid-cols-2 grid-rows-2 gap-px p-0.5">
+                        <div class="bg-yellow-600/20"></div>
+                        <div class="bg-yellow-600/20"></div>
+                        <div class="bg-yellow-600/20"></div>
+                        <div class="bg-yellow-600/20"></div>
+                    </div>
+                </div>
+                <!-- ////////////////////////////  لوگوییی که برای کارت گذاشتم //////////////////////////// -->
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[9px] font-bold tracking-wider text-blue-200">BANK</span>
+                    <i class="fa-solid fa-wifi text-white/80 rotate-90 text-lg"></i>
+                </div>
+            </div>
+            <!-- ///////////////////   شماره کارتی که با جاوا روی کارت نشون میدیم///////////////// -->
+            <div class="xxx text-base font-mono tracking-widest text-center text-gray-100" dir="ltr">
+                <h3 class="text-2xl font-bold" id="textnuber">---- ---- ---- ----</h3>
+            </div>
+
+            <!-- ////////////////////  تاریخ انقظا و cvv2  روی کارت ////////////////////// -->
+            <div class="flex justify-between text-xs text-gray-200">
+                <div>
+                    <span class="block text-[15px] text-gray-300">CVV2</span>
+                    <span id="card-cvv-display" class="font-mono tracking-wider font-bold text-[15px]">----</span>
+                </div>
+                <div>
+                    <span class="block text-[15px] text-gray-300">EXPIRES</span>
+                    <span id="history" class="font-mono font-bold text-[14px]">08 / 08</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ///////////////////  قسمت اطلاغات پرداخت کردن و بخش پایین شکل کارت //////////////////// -->
+        <form>
+            <!-- /////////////////////  قسمت شماره کارت /////////////////// -->
+            <div class="mb-4">
+                <label class="block text-xs font-semibold text-gray-700 mb-2">
+                    شماره کارت
+                </label>
+                <div class="allinput grid grid-cols-4 gap-2.5" dir="ltr">
+                    <input type="text" placeholder="۰۰۰۰" maxlength="4"
+                        class="bg-white border border-gray-200 rounded-xl p-3 text-center text-sm font-mono text-gray-800 shadow-sm transition focus:outline-none focus:ring-0 focus:border-gray-200">
+                    <input type="text" placeholder="۰۰۰۰" maxlength="4"
+                        class="bg-white border border-gray-200 rounded-xl p-3 text-center text-sm font-mono text-gray-800 shadow-sm transition focus:outline-none focus:ring-0 focus:border-gray-200">
+                    <input type="text" placeholder="۰۰۰۰" maxlength="4"
+                        class="bg-white border border-gray-200 rounded-xl p-3 text-center text-sm font-mono text-gray-800 shadow-sm transition focus:outline-none focus:ring-0 focus:border-gray-200">
+                    <input type="text" placeholder="۰۰۰۰" maxlength="4"
+                        class="bg-white border border-gray-200 rounded-xl p-3 text-center text-sm font-mono text-gray-800 shadow-sm transition focus:outline-none focus:ring-0 focus:border-gray-200">
+                </div>
+            </div>
+
+            <!-- ///////////////////////////   قسمت تاریخ انقضا و cvv2 //////////////////// -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <!-- ////////////////////  cvv2 ///////////////////// -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-2">
+                        کد CVV2
+                    </label>
+                    <div class="relative">
+                        <input type="password" placeholder="***" maxlength="4"
+                            class="cvv-input w-full bg-white border border-gray-200 rounded-xl p-3 text-center text-sm text-gray-800 shadow-sm transition focus:outline-none focus:ring-0 focus:border-gray-200"
+                            dir="ltr">
+                        <i class="fa-solid fa-lock absolute left-3 top-3.5 text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+
+                <!-- ////////////////  تاریخ انقضا //////////////////// -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-2">
+                        تاریخ انقضا
+                    </label>
+                    <div class="date-inputs grid grid-cols-2 gap-2">
+                        <input type="text" placeholder="MM" maxlength="2"
+                            class="bg-white border border-gray-200 rounded-xl p-3 text-center text-sm text-gray-800 shadow-sm transition focus:outline-none focus:ring-0 focus:border-gray-200">
+                        <input type="text" placeholder="YY" maxlength="2"
+                            class="bg-white border border-gray-200 rounded-xl p-3 text-center text-sm text-gray-800 shadow-sm transition focus:outline-none focus:ring-0 focus:border-gray-200">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ////////////////   قسمت رمز پویا ///////////////// -->
+            <div class="mb-4">
+                <label class="block text-xs font-semibold text-gray-700 mb-2">
+                    رمز دوم (رمز پویا)
+                </label>
+                <div class="flex gap-2.5">
+
+                    <!-- /////////////////// قسمت ودئدری رمز /////////////////// -->
+
+                    <input type="text" placeholder="رمز پویا را وارد کنید"
+                        class="otp-input w-2/3 bg-white border border-gray-200 rounded-xl p-3 text-sm text-gray-800 shadow-sm transition focus:outline-none focus:ring-0 focus:border-gray-200">
+
+                    <!-- ////////////////////  دکمه زدن برای رمزپویا /////////////// -->
+
+                    <button type="button"
+                        class="request-btn w-1/3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 font-semibold rounded-xl text-xs transition-all duration-300 shadow-md flex items-center justify-center gap-1.5 active:scale-95">
+                        <i class="fa-solid fa-key text-[11px]"></i>
+                        درخواست رمز
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- ////////////////////////////  کد امینتی //////////////////////// -->
+            <div class="mb-5">
+                <label class="block text-xs font-semibold text-gray-700 mb-2 text-right">
+                    کد امنیتی
+                </label>
+
+                <div class="grid grid-cols-2 gap-3" dir="ltr">
+                    <!-- /////////////////   نشون دادن کد امینتی //////////////////// -->
+
+                    <div id="captcha-display"
+                        class="relative overflow-hidden bg-gradient-to-br from-slate-800 via-blue-900 to-indigo-900 border border-blue-200/30 rounded-xl p-2.5 text-center font-mono font-bold text-xl text-white tracking-[0.35em] select-none flex items-center justify-center h-[42px] shadow-lg">
+
+                        <!-- ///////////////////  خط امنتی /////////// -->
+                        <span class="absolute inset-0 opacity-20"
+                            style="background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, white 7px);">
+                        </span>
+
+                        <span class="absolute -left-10 top-0 w-20 h-full bg-white/20 rotate-12 blur-md"> </span>
+
+                    </div>
+
+                    <!-- //////////////////////   ورودری و جای کد امینتی ///////////////////// -->
+                    <div>
+                        <input id="captcha-input" type="text" placeholder="کد روبرو را وارد کنید" maxlength="5" class="w-full h-[42px] bg-white border border-gray-200 rounded-xl p-2.5 text-center text-sm text-gray-800 shadow-sm transition focus:outline-none focus:ring-0 focus:border-gray-200"
+                            dir="rtl">
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- //////////////////////  دکمه اخر و پرداخت کردن ////////////////// -->
+            <button type="submit" id="pay-btn"
+                class="group relative w-full overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:via-indigo-700 hover:to-blue-800 text-white font-bold py-3.5 rounded-2xl text-sm transition-all duration-300 shadow-lg hover:shadow-blue-300/50 flex items-center justify-center gap-3 active:scale-[0.98]">
+
+                <!-- /////  نورش //// -->
+                <span
+                    class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700">
+                </span>
+
+                <!-- ////////////  متن داخل دکمه پرداخت //////////// -->
+                <span id="btn-text" class="relative z-10 tracking-wide">
+                    پرداخت امن ۲,۴۵۰,۰۰۰ تومان
+                </span>
+
+                <!-- ////////////////////   ایکون کی میچرخه /////////////// -->
+                <svg id="loading-spinner" class="relative z-10 animate-spin h-5 w-5 text-white hidden"
+                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"> </circle>
+
+                    <path class="opacity-75" fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                    </path>
+
+                </svg>
+            </button>
+
+        </form>
+
+        <!-- //////////////////////// متن زیر دکمه پرداخت ///////////// -->
+        <div class="mt-4 text-center text-[11px] text-gray-500 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-blue-600"></i>
+            <span>اطلاعات شما با امنیت بالا رمزگذاری می‌شود</span>
+        </div>
+    </div>
+
+
+
+
+    <!-- ////////////////   تکستی که برای رمز ورود میاد توی صفحه ////////////////// -->
+    <div id="otp-toast"
+        class="fixed top-5 right-5 z-50 bg-white border border-blue-100 shadow-xl rounded-2xl p-3.5 w-72 transition-all duration-500 translate-x-96 opacity-0">
+        <div class="flex items-center gap-3 mb-3">
+            <!-- ///  ایکونش //// -->
+            <div class="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-shield-halved text-blue-600 text-sm"></i>
+            </div>
+            <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-gray-700">
+                        رمز پویا
+                    </span>
+                    <span id="otp-code" class="text-lg font-mono font-bold text-blue-600 tracking-widest">
+                        ---
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-lock text-gray-400 text-xs"></i>
+            <span class="text-[11px] text-gray-500">
+                برای تکمیل پرداخت وارد کنید
+            </span>
+        </div>
+
+        <!-- /////////////////  نوار تموم شدن زمان /////// -->
+        <div class="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
+            <div id="otp-progress-bar"
+                class="bg-gradient-to-r from-blue-500 to-indigo-600 h-full w-full transition-all duration-1000"> </div>
+        </div>
+    </div>
+
+    <!-- /////////////////////////////////فوترم//////////////////////////////////  -->
+    <footer
+        class="w-full max-w-md bg-white border border-gray-200 rounded-[25px] shadow-md mt-28 p-5 flex flex-col items-center text-center text-gray-800">
+        <img src="img/ChatGPT Image Aug 7, 2026, 12_15_35 PM.png" alt="Zahra Khanezad"
+            class="w-32 h-32 rounded-full object-cover border border-gray-200 mb-3">
+        <h3 class="font-bold  text-[25px]  text-gray-900"> zahra khanezad</h3>
+        <p class="text-[16px] text-blue-600 font-medium mt-1 mb-4">Front-End Developer</p>
+        <div class="flex items-center justify-center gap-2.5">
+            <!-- ///////////////  اینستا //////////// -->
+            <a href="https://instagram.com/zahrakh__dev" target="_blank"
+                class="w-9 h-9 bg-gray-50 hover:bg-pink-50 text-gray-600 hover:text-pink-600 border border-gray-200 rounded-lg flex items-center justify-center transition text-sm"
+                title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <!-- /////////////   گیت هاب ////// -->
+            <a href="https://github.com/zahraDiv" target="_blank"
+                class="w-9 h-9 bg-gray-50 hover:bg-gray-900 text-gray-600 hover:text-white border border-gray-200 rounded-lg flex items-center justify-center transition text-sm"
+                title="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <!-- ////////////////  اینکدین ////////// -->
+            <a href="https://www.linkedin.com/in/zahrakh-dev" target="_blank"
+                class="w-9 h-9 bg-gray-50 hover:bg-blue-50 text-gray-600 hover:text-blue-600 border border-gray-200 rounded-lg flex items-center justify-center transition text-sm"
+                title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <!-- ///////////////  ایمیل /////////// -->
+            <a href="mailto:Zahrakhanezad12@gmail.com"
+                class="w-9 h-9 bg-gray-50 hover:bg-red-50 text-gray-600 hover:text-red-600 border border-gray-200 rounded-lg flex items-center justify-center transition text-sm"
+                title="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+        </div>
+    </footer>
+
+</body>
+<script src="app.js"></script>
+</html>

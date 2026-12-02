@@ -1,0 +1,6 @@
+@import "tailwindcss"; 
+
+/* npx @tailwindcss/cli -i ./src/master.css -o ./src/output.css --watch   */
+.bac{
+    background-color: rgba(153, 240, 153, 0.221);
+}
